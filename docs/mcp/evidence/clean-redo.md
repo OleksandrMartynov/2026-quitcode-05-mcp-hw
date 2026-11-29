@@ -178,7 +178,7 @@ Lines `ab:78-81`, `:59` and `b-domain.md:220` were written for run B1 but surviv
 | 15 | TM:38: in A1 the agent used `Bash` to grep `~/.claude.json` outside the run folder | **Supported** | `notes-b.md:65` («`cd ~ && grep … .claude.json`»); `ab:129-130` |
 | 16 | TM:38: «Сесія тоді вже була в ручному режимі: людина це схвалила або… — з журналу A1 не видно» | **Unsupported**; the cited source does not say it | The cited `ab-generic-vs-domain.md:128-131` says only that A1 «стартувала в auto mode». The «ручний режим від запиту 3» wording was deleted from the A/B report in 0b94dbd. `notes-b.md:64-69` has no mode switch. The A1 journal was auto-deleted; the only trace is a step label, «10:31 Trace permission mode around A1 Bash calls» (`window-facts.txt:13`), from the contaminated session |
 | 17 | VER:304: «Сирі витяги з журналів сесій…; нічого тут не змінює стан» | **Contradicted** | The section's own `:360-369` describes config changes (`settings.local.json`, committed `settings.json`). `:344-357` is prose and `:370` says there is no artifact. The blocks are reformatted and redacted: the raw `claude-p-init-*.txt` has no spaces after commas, and the raw extensions JSON is pretty-printed |
-| 18 | VER:304-305: other connector names hidden with a marker | **Supported** | `:311`, `:330-331` vs the raw file: 6 hidden = Claude Docs, n8n, Make, Zite, draw.io, Airtable |
+| 18 | VER:304-305: other connector names hidden with a marker | **Supported** | `:311`, `:330-331` vs the raw file: 6 hidden = <приховано> ×6 |
 | 19 | VER:307-311: 03.10, before login, 2.1.278, statuses as listed, «+ ще 6» | **Supported** | `claude-p-init-no-disabled.txt:1`; file times 03.10 17:40, before `init-after-auth.jsonl` at 17:45 |
 | 20 | VER:314: `claude -p` started `playwright` via `npx` and reached out to `supabase`/`vercel` | **Supported** | `playwright:connected` / `needs-auth` (as in #19); `.mcp.json:13`; `notes-b.md:13` |
 | 21 | VER:320-324: env-var run → only 3 servers; «03.10, 2.1.278» | **Supported** (version inferred) | `claude-p-init-envvar.txt:1` matches exactly; the file has no version, so 2.1.278 is inferred from the same 17:40 timestamp |
@@ -534,11 +534,11 @@ Two things in the generated file are now out of date, but they are quoted word f
 - Сервери проєкту вимкнено закоміченим `disabledMcpjsonServers` (`.claude/settings.json:113-117`); кожен
   крок вмикає один сервер профілем з `docs/mcp/profiles/` (`evidence/session-excerpts.md`, 5.6).
 - Режим дозволів за замовчуванням — `default` (`.claude/settings.json:111`; `evidence/session-excerpts.md`, 5.7).
-- 07.11.2026 у десктоп-сесії вимкнено й конектори claude.ai (Claude Docs, draw.io). Стан панелі конекторів:
+- 07.11.2026 у десктоп-сесії вимкнено й обидва конектори claude.ai, які там були (назви приховано, як у `verification.md`). Стан панелі конекторів:
 
 ```
 session_connectors_status (десктоп-сесія, 07.11.2026, після вимкнення):
-{"servers":[{"name":"scheduled-tasks","kind":"other","status":"connected","tool_count":6},{"name":"Claude Docs","kind":"connector","status":"disabled"},{"name":"draw.io","kind":"connector","status":"disabled"}]}
+{"servers":[{"name":"scheduled-tasks","kind":"other","status":"connected","tool_count":6},{"name":"<приховано>","kind":"connector","status":"disabled"},{"name":"<приховано>","kind":"connector","status":"disabled"}]}
 сервери проєкту (supabase, vercel, playwright) у переліку відсутні: їх вимикає .claude/settings.json (disabledMcpjsonServers)
 ```
 

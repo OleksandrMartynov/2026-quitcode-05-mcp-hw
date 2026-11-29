@@ -18,7 +18,7 @@
 - **Прогін A.** Тека `../leaddesk-ab-a3`, нова й порожня, поза репозиторієм. Команда:
   `claude mcp add --transport http supabase "https://mcp.supabase.com/mcp?project_ref=owtlfrumfipydwpedpid&read_only=true&features=database,docs"`.
 - **Прогін B.** Тека `../leaddesk-ab-b2`, нова й порожня, поза репозиторієм. Команда:
-  `claude mcp add leaddesk -- node "/Users/alexmart/Work/Agentic Development Course/05/mcp/leaddesk-server/src/server.mjs"`.
+  `claude mcp add leaddesk -- node "<repo>/mcp/leaddesk-server/src/server.mjs"`.
   Код сервера між комітом `b759f1d` і обома прогонами не змінювався:
   `git log b759f1d..HEAD -- mcp/leaddesk-server/src mcp/leaddesk-server/fixtures mcp/leaddesk-server/package.json mcp/leaddesk-server/package-lock.json`
   порожній.
