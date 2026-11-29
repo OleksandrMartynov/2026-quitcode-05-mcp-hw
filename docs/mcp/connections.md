@@ -44,7 +44,10 @@
   - RLS увімкнено, політик немає, тож публічний ключ рядків не бачить.
 - **Сид** `supabase/seed/leads.sql`: 20 рядків `lead_0001`–`lead_0020`. Скрипт звірив його з
   `materials/leads.json` поле в поле — 0 розбіжностей.
-- **Інструментів Supabase в `init`** з нашим URL: 9.
+- **Інструментів Supabase у `/mcp`** з нашим URL: **9** — `✔ supabase  9 tools` (знімок
+  `evidence/supabase-mcp.png`, 29.11.2026, Claude Code 2.1.329; сесія з профілем
+  `docs/mcp/profiles/supabase.json`, `--permission-mode default`, агенту нічого не писали, лише `/mcp`
+  і `/exit`). Те саме число дала подія `init` сесії міграції 03.10.
 - **Виклики й схвалення** (`session-excerpts.md`, розділ 1). Сесію запущено без `--permission-mode`,
   тож вона йшла в auto mode — режимі за замовчуванням для CLI цього акаунта (`permissionMode: auto` у
   журналі).
