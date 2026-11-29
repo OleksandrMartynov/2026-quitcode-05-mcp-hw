@@ -4,7 +4,8 @@
   2.1.289, `claude-opus-5-5`, effort `high` (банер сесії: «Opus 5.5 with high effort»).
 - **Тека:** `../leaddesk-ab-b2`, нова й порожня, поза репозиторієм.
 - **Сервер** (скоуп `local`; код сервера не змінювався після `b759f1d`, до обох прогонів):
-  `claude mcp add leaddesk -- node "<repo>/mcp/leaddesk-server/src/server.mjs"`.
+  `REPO="$(pwd)"` у корені репозиторію, потім
+  `(cd ../leaddesk-ab-b2 && claude mcp add leaddesk -- node "$REPO/mcp/leaddesk-server/src/server.mjs")`.
 - **Запуск:** `ENABLE_CLAUDEAI_MCP_SERVERS=false claude --model claude-opus-5-5 --effort high --permission-mode default --disallowedTools "Bash,WebFetch,WebSearch"`.
 - **Режим дозволів:** `default` — у журналі сесії поле `permissionMode` має це значення в усіх записах.
   Кожен виклик MCP-інструмента пройшов через діалог, і людина натиснула «1. Yes». Виняток — читання ресурсу на
